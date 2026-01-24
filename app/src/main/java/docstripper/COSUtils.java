@@ -6,8 +6,15 @@ import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.cos.COSNumber;
 import org.apache.pdfbox.cos.COSString;
 
+/**
+ * Utility functions for working with {@link COSBase}.
+ */
 public class COSUtils {
-    /** Returns an "FYI" String of the object */
+    /**
+     * Returns an "FYI" String of the object.
+     * @param o the COSBase to generate an "FYI" string from
+     * @return a "FYI" string representation of the given COSBase
+     */
     public static String getFYI(COSBase o) {
         if (o instanceof COSString) {
             return ((COSString) o).getString();

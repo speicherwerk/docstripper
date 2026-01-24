@@ -7,10 +7,19 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
+/**
+ * Utility functions for showing dialogues.
+ */
 public class DialogUtils {
     private static final FileNameExtensionFilter PDF_FILE_FILTER =
             new FileNameExtensionFilter("PDF Documents", "pdf");
 
+    /**
+     * Shows a confirmation dialog asking whether to delete the metadata represented
+     * by the given "FYI" string or not.
+     * @param metadata an "FYI" representation of the metadata to delete
+     * @return true iff the deletion was confirmed
+     */
     public static boolean confirm(String metadata) {
         var status = JOptionPane.showConfirmDialog(
             null,
@@ -22,7 +31,11 @@ public class DialogUtils {
         return status == JOptionPane.OK_OPTION;
     }
 
-    public static Optional<File> chooseFile() {
+    /**
+     * Shows a PDF file chooser dialog.
+     * @return the chosen PDF file or an empty option if none was chosen
+     */
+    public static Optional<File> choosePDFFile() {
         var fileChooser = createFileChooser();
         int status = fileChooser.showOpenDialog(null);
 
@@ -33,6 +46,10 @@ public class DialogUtils {
         }
     }
 
+    /**
+     * Shows a PDF file chooser for a new file.
+     * @return the chosen new PDF file or an empty option if none was chosen
+     */
     public static Optional<File> chooseNewFile() {
         var fileChooser = createFileChooser();
         int status = fileChooser.showSaveDialog(null);

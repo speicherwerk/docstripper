@@ -10,15 +10,22 @@ import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocumentInformation;
 import org.apache.pdfbox.pdmodel.common.PDMetadata;
 
+/**
+ * A mini gui application to remove metadata from PDF files.
+ */
 public class App {
     public static void main(String[] args) throws IOException {
-        var srcFile = DialogUtils.chooseFile()
+        var srcFile = DialogUtils
+            .choosePDFFile()
             .orElseThrow(() -> new IllegalArgumentException("No file chosen"));
         var pdf = Loader.loadPDF(srcFile);
-        var docFYI = Optional.ofNullable(pdf.getDocumentInformation())
+        // Get "FYI" strings of both general document info and xmp metadata
+        var docFYI = Optional
+            .ofNullable(pdf.getDocumentInformation())
             .map(PDDocumentInformation::getCOSObject)
             .map(COSUtils::getFYI);
-        var metadataFYI = Optional.ofNullable(pdf.getDocumentCatalog().getMetadata())
+        var metadataFYI = Optional
+            .ofNullable(pdf.getDocumentCatalog().getMetadata())
             .map(PDMetadata::getCOSObject)
             .map(COSUtils::getFYI);
 
