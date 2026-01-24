@@ -8,7 +8,7 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
-    id("io.github.goooler.shadow") version "8.1.2"
+    id("com.gradleup.shadow") version "9.0.0"
 }
 
 repositories {
